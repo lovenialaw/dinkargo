@@ -1,0 +1,152 @@
+A0100|UBC loose / pressed|A001
+A0101|Aluminium flakes|A036
+A0200|Alum. wires paper|A002
+A0300|Alum. wires grease|A003
+A0400|Al. swarf / turning|A004
+A0500|Al. N/cutting|A005
+A0600|Alum bare wires|A006
+A0800|Alum foil / tape|A008
+A0900|Alum engine tense|A009
+A1000|Alum A|A010
+A1100|Al B|A011
+A1200|Alum AB|A012
+A1300|Alum ship / plane|A013
+A1400|Alum scraps (mixed)|A014
+A1500|Alum netting|A015
+A1600|Alum. extrusions|A016
+A1700|Alum printing|A017
+A1800|Alum billets|A018
+A1900|Alum ingot ADC 12|A019
+A2000|Alum wires PVC|A020
+A2100|Alum pipe / pressed|A021
+A2200|Alum conduit|A022
+A2300|Alum radiator / talk|A023
+A2400|Alum roofing|A024
+A2500|Alum wire PE|A025
+A2600|Alum disc|A026
+A2700|Alum butt|A027
+A2800|Alum plates|A028
+A2900|Alum NC coil|A029
+A3000|Alum nugget|A031
+A3100|Aluminium cable mix|A030
+A3200|Aluminium rod|A032
+A3300|Al. skeleton (2000)|A033
+A3400|Al. skeleton (3000)|A034
+A3500|Alum. ingot 6063|A035
+A3700|Al. alloy swarf|A037
+A3800|Al. alloy sheet|A038
+A3900|Al. wire ACSR|A039
+A4000|Alum. ingot ADC 10|A040
+A4100|Alum. ingot ADC 42|A041
+A4200|Alum. ingot 6300|A042
+A4300|Al. ingot can / 97%|A043
+A4400|Alum. ingot 1050|A044
+A4500|Alum. ingot AB|A045
+A4600|Alum. ingot premium|A046
+A4700|Aluminium ingot LM 6|
+A4800|Alum. ingot 6000|A048
+A4900|Alum. ingot|
+A5000|Aluminium can top (5000)|
+A5100|Al. rice / granules|
+A7001|Al oxide / spill / block|A007
+a0100|Al. UBC cans|
+B0100|Brass scraps|B001
+B0200|Brass swarf / turning|B002
+B0300|Phosphor bronzes|
+C0100|Bare Cu S/berry|C001
+C0200|Tinned Cu scraps|C002
+C0300|Tel core PE / paper|C003
+C0400|IB cables|C004
+C0500|FS cables|C005
+C0600|FF cables|C006
+C0700|PCUT cables|C007
+C0800|E.birch / E.Cu scraps|C008
+C0900|Cu foil / tape scraps|C009
+C1000|Cu cables M / scraps|C010
+C1100|PE Cu cables|C011
+C1200|PVC ins / sh Cu|C012
+C1300|PVC armoured Cu|C013
+C1400|T.birch|C014
+C1500|Drop wires|C015
+C1600|Copper pins|C016
+C1700|Tinned Cu pins|C017
+C1800|New birch|C018
+C1900|Soundronic wires|C019
+C2000|Tin coated Cu|C002
+C2100|Cu pipes|C021
+C2200|PVC Cu / pilot cables|C022
+C2300|PVC Cu / flexible cable|C023
+C2400|PVC / fire / power cord|C024
+C2500|Enamel Cu (hair)|C025
+C2600|Enamel Cu (colour)|C026
+C2700|Cu nugget|C027
+C3100|Cu foil RQ / zinc|C031
+C3200|Cu foil ACC|C032
+C3300|Cu coral|C033
+C3400|Tel core grease|C020
+C3500|Copper flakes|C028
+C3600|Copper scraps|C030
+C3700|Electronic Cu|C029
+C3800|Copper scrap "stamping"|
+C3900|Copper block|
+E0100|Electronic scraps|E001
+E0200|Computer scraps|E001
+H0100|Heavy melting scraps (HMS)|
+H0200|High density PE|P010
+L0100|Lead cables|
+L0200|Lead damaged cables|
+L0300|Lead bitumen cable|L002
+L0400|Lead drippings|L003
+L0500|Lead oxide|L004
+L0600|Lead diode|L005
+L0700|Lead scraps|L001
+L0800|LDPE / B|P008
+L0900|LDPE / A|P009
+L1000|Light scraps|S010
+M0100|Scrap iron|S001
+M0200|Silicon scraps|S002
+M0300|Wire ropes scraps|S003
+M0400|Steel wires|S004
+M0500|Manganese steel scrap|S005
+M0600|Transformer scraps|T0
+M0700|Cast iron filling|S007
+M0800|MS plate|S008
+M0900|T see|S009
+M1000|Montanal salt|M006
+M1002|Mixed scraps|
+M1100|Potassium Al FLRD|M007
+M1200|Silicon metal|M008
+P1001|PE plastic scraps|P001
+P1002|PE plastic crushed|P012
+P2001|PVC plastic scraps|P006
+P3001|PE plastic W foil|P003
+P4001|PE plastic mixed|P004
+P5001|PVC plastic mixed|P004
+P6001|PVC Cu wires|C012
+P7001|PE W. foil & steel|P007
+P8001|PVC plastic O.flow (PVCPOF)|
+P9001|PE ins / sh Cu (PEISCUS)|
+P9002|PE overflow|P011
+P9003|Plastic wood|
+P9004|P.D.V. salt|
+S0100|Battery scraps|P005
+S0200|Grease drums|S011
+S0300|Oil drums|S012
+S0400|Calypso|S013
+S0500|Engine boxes|S014
+S0600|DP boxes|S015
+S0700|Transformer oil|M001
+S0800|Empty wooden pallet|M002
+S0900|Soultering pin|S016
+S1000|Empty cable drums|
+S1100|Empty iron drums|S017
+S1200|Scraps bar|S018
+X0100|XLPE Al. wires|
+X0200|XLPE Cu. wires|
+S1|Aluminium dross oxide|
+S2|Slag|
+S3|Electronic soldering waste|
+|Paper scrap|
+|All carton box|
+|White paper|
+|All types of bottle|

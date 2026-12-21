@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Dinkargo</title>
+<meta name="claude:search" content="Contact page for Dinkargo Recycle with the address, enquiry, phone and fax numbers of its head office and two branches in Kuching, Sarawak, and a message form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="index.html"><img src="logo.png" alt="Dinkargo" width="97" height="48"><span>Dinkargo Recycle</span></a>
+ <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><a href="index.html">Home</a><div class="dd"><a href="about.html">About</a><div class="sub"><a href="about.html">About us</a><a href="items.html">Purchased items</a><a href="flow.html">Flow chart of process</a><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Recycle paper</a><a href="plastic.html">Recycle plastic &amp; glass bottle</a></div></div><a href="galleries.html">Galleries</a><a href="facilities.html">Machinery &amp; facilities</a><a href="career.html">Career</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</div></header>
+<main>
+<section class="ph" style="--img:url(img/facilities_19.jpg)"><div class="wrap"><div><div class="crumb"><a href="index.html">Home</a> / Contact</div><h1>Contacts</h1></div></div></section>
+<section class="band dark"><div class="wrap">
+ <div class="offices" style="margin-top:0"><article class="office"><h3>Head office</h3><p>No. 915, Block 4, Sentah-Segu Land District, 14th Miles, Kuching-Serian Road, 93250 Kuching, Sarawak</p><dl><dt>Enquiry</dt><dd>016-889 7257 (Mr. Amin Daniel Law Bin Abdullah)</dd><dt>Phone</dt><dd>082-618 257 / 619 257</dd><dt>Fax</dt><dd>082-628 257</dd></dl></article><article class="office"><h3>Branch</h3><p>Lot 1243, Block 8, Demak Laut Industrial Park, 93050 Kuching, Sarawak</p><dl><dt>Enquiry</dt><dd>016-889 8257 (Mr. Nenting Law)</dd><dt>Phone</dt><dd>082-435 257</dd><dt>Fax</dt><dd>082-434 257</dd></dl></article><article class="office"><h3>Branch</h3><p>Lot 357, Kampung Stapok @ Kampung Segedup, Batu Kawa, 93250 Kuching, Sarawak</p><dl><dt>Enquiry</dt><dd>016-889 3257 (Mr. Chong Nyian Ming)</dd><dt>Phone</dt><dd>082-683 531</dd><dt>Fax</dt><dd>082-687 252</dd></dl></article></div>
+ <form id="f" novalidate>
+  <h3 class="full" style="margin:0">Feel free to send us a message.</h3>
+  <label>Name<input id="name" name="name" autocomplete="name" required></label>
+  <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+  <label class="full">Subject<input id="subject" name="subject"></label>
+  <label class="full">Message<textarea id="message" name="message" required></textarea></label>
+  <button class="cta" type="submit">Send</button>
+  <p id="sent" role="status"></p>
+ </form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">© <span id="yr"></span> Dinkargo Recycle Sdn. Bhd. All rights reserved.</div></footer>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
