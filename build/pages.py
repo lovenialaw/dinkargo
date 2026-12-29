@@ -93,7 +93,8 @@ def zoom(f, alt):
 def ptiles(items):
     return '<div class="tiles">' + ''.join(f'<figure class="tile">{zoom(f, h)}<figcaption class="in"><h3>{E(h)}</h3></figcaption></figure>' for f, h in items) + '</div>'
 def proc(groups, pre):
-    return ''.join(f'<section class="proc"><h2>{E(h)}</h2><div class="pgrid">' + ''.join(zoom(f"{pre}_{n}.jpg", h) for n in ns) + '</div></section>' for h, ns in groups)
+    AR = f'<span class="parr" aria-hidden="true">{icon("arrow")}</span>'
+    return ''.join(f'<section class="proc"><h2>{E(h)}</h2><ol class="pflow">' + AR.join(f'<li class="pstep rv" style="--d:{i*150}ms"><span class="pno">Step {i+1}</span>{zoom(f"{pre}_{n}.jpg", f"{h}, step {i+1}")}</li>' for i, n in enumerate(ns)) + '</ol></section>' for h, ns in groups)
 def tiles(items):
     return '<div class="tiles">' + ''.join(
         f'<article class="tile">{scene(k)}<div class="in"><h3>{E(h)}</h3></div></article>' for k, h in items) + '</div>'

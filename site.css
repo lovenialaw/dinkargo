@@ -696,3 +696,16 @@ figure.card3{margin:0}
 .vnote{display:flex;gap:12px;align-items:center;max-width:760px;margin:26px auto 0;padding:16px 20px;border-radius:16px;background:light-dark(#eef6ef,#0f1d15);font-size:15px}
 .vnote svg{flex:none;width:24px;height:24px;color:var(--g3)}
 @media(max-width:520px){.vflow li{grid-template-columns:64px 1fr;gap:14px}.vflow .si{width:64px;height:64px;padding:17px}.vflow::before{left:31px}.vflow .fn{left:42px}}
+/* process flow with arrows */
+.pflow{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:10px}
+.pstep{flex:1 1 0;min-width:0;position:relative}
+.pstep .zoom{display:block;width:100%}
+.pstep img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.pno{position:absolute;z-index:1;top:12px;left:12px;background:var(--acc);color:#0f3a1f;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.parr{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g3);color:#fff;box-shadow:0 6px 16px rgba(0,131,74,.3)}
+.parr svg{width:22px;height:22px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+@media(max-width:700px){
+ .pflow{flex-direction:column;align-items:stretch;gap:8px}
+ .parr{align-self:center;transform:rotate(90deg)}
+}
