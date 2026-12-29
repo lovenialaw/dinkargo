@@ -8,9 +8,8 @@ exec(open(os.path.join(BUILD_DIR, 'icons.py')).read())
 NAV = [
  ('index.html', 'Home', None),
  ('about.html', 'About', [('about.html', 'About us'), ('facilities.html', 'Machinery & facilities'), ('galleries.html', 'Galleries'), ('career.html', 'Career')]),
- ('items.html', 'What we recycle', [('items.html', 'Purchased items'), ('ferrous.html', 'Ferrous metals'), ('non-ferrous.html', 'Non-ferrous metals'),
+ ('items.html', 'What we recycle', [('items.html', 'All items we buy'), ('ferrous.html', 'Ferrous metals'), ('non-ferrous.html', 'Non-ferrous metals'),
                           ('paper.html', 'Paper'), ('plastic.html', 'Plastic & glass bottles')]),
- ('flow.html', 'Our process', None),
  ('contact.html', 'Contact', None),
 ]
 AC = ' aria-current="page"'
@@ -29,8 +28,8 @@ LOGO = '<img src="logo.png" alt="Dinkargo" width="97" height="48">'
 
 FOOT = f'''<footer class="foot2"><div class="wrap fgrid">
  <div><a class="logo" href="index.html">{'<img src="logo.png" alt="Dinkargo" width="97" height="48">'}<span>Dinkargo Recycle</span></a></div>
- <div><h3>What we recycle</h3><a href="items.html">Purchased items</a><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Paper</a><a href="plastic.html">Plastic & glass bottles</a></div>
- <div><h3>Company</h3><a href="about.html">About us</a><a href="flow.html">Our process</a><a href="facilities.html">Machinery & facilities</a><a href="galleries.html">Galleries</a><a href="career.html">Career</a></div>
+ <div><h3>What we recycle</h3><a href="items.html">All items we buy</a><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Paper</a><a href="plastic.html">Plastic & glass bottles</a></div>
+ <div><h3>Company</h3><a href="about.html">About us</a><a href="facilities.html">Machinery & facilities</a><a href="galleries.html">Galleries</a><a href="career.html">Career</a></div>
  <div><h3>Head office</h3><p>{icon('pin','fi')}14th Miles, Kuching-Serian Road, 93250 Kuching</p><p>{icon('phone','fi')}082-618 257</p><p>{icon('mail','fi')}dinkargo@yahoo.com</p></div>
 </div><div class="fbar"><div class="wrap">© <span id="yr"></span> Dinkargo Recycle Sdn. Bhd. (532252-M). All rights reserved.</div></div></footer>
 <div class="mbar"><a class="mcall" href="tel:+6082618257">{icon('phone')}Call 082-618 257</a><a class="mquote" href="contact.html">{icon('mail')}Contact us</a></div>'''
@@ -69,10 +68,10 @@ def page(file, title, search, body, extra_js=''):
 '''
     open(OUT + file, 'w').write(doc)
 
-HDR = {'Welcome to Dinkargo': 'facilities_8.jpg', 'List of purchased items': 'activities_1.jpg', 'Flow chart of process': 'facilities_18.jpg',
-       'Types of ferrous metal': 'ferrous_7.jpg', 'Non-ferrous items': 'activities_10.jpg', 'Recycle paper': 'paper_11.jpg',
-       'Recycle plastic & glass bottle': 'plastic_2.jpg', 'Our business activities': 'activities_3.jpg', 'Machineries & facilities': 'facilities_2.jpg',
-       'Career with Dinkargo': 'activities_13.jpg', 'Contacts': 'facilities_19.jpg'}
+HDR = {'About us': 'facilities_8.jpg', 'All items we buy': 'activities_1.jpg', 'Flow chart of process': 'facilities_18.jpg',
+       'Ferrous metals': 'ferrous_7.jpg', 'Non-ferrous metals': 'activities_10.jpg', 'Paper': 'paper_11.jpg',
+       'Plastic & glass bottles': 'plastic_2.jpg', 'Galleries': 'activities_3.jpg', 'Machinery & facilities': 'facilities_2.jpg',
+       'Career': 'activities_13.jpg', 'Contact': 'facilities_19.jpg'}
 def ph(crumb, h1, art=None):
     c = ' / '.join(f'<a href="{h}">{E(l)}</a>' if h else E(l) for h, l in crumb)
     return f'<section class="hero2" style="--img:url(img/{HDR[h1]})"><div class="wrap"><div class="crumb">{c}</div><h1>{E(h1)}</h1></div></section>'
@@ -98,7 +97,7 @@ def tiles(items):
         f'<article class="tile">{scene(k)}<div class="in"><h3>{E(h)}</h3></div></article>' for k, h in items) + '</div>'
 
 MATS = [('ferrous.html', 'ferrous_1.jpg', 'Ferrous metals'), ('non-ferrous.html', 'non_8.jpg', 'Non-ferrous metals'),
-        ('paper.html', 'paper_11.jpg', 'Paper'), ('plastic.html', 'plastic_3.jpg', 'Recycle plastic & glass bottle')]
+        ('paper.html', 'paper_11.jpg', 'Paper'), ('plastic.html', 'plastic_3.jpg', 'Plastic & glass bottles')]
 def mat_cards(items):
     return '<div class="cards">' + ''.join(
         f'<a href="{h}"><article class="mat">{pic(k, t)}<div class="in"><h3>{E(t)}</h3></div></article></a>' for h, k, t in items) + '</div>'
@@ -117,7 +116,7 @@ BENTO = [('ferrous.html', 'ferrous_1.jpg', 'iron', 'Ferrous metals', 'big'),
          ('paper.html', 'paper_1.jpg', 'paper', 'Paper', ''),
          ('plastic.html', 'plastic_1.jpg', 'bottle', 'Plastic & glass', 'wide'),
          ('items.html', 'activities_10.jpg', 'cable', 'Copper & cables', 'wide'),
-         ('facilities.html', 'facilities_4.jpg', 'gear', 'Used machinery', 'wide')]
+         ('items.html', 'facilities_4.jpg', 'gear', 'Used machinery', 'wide')]
 bento = ''.join(f'<a class="bt rv {c}" href="{h}" style="--d:{i*70}ms"><img src="img/{f}" alt="" loading="lazy" width="1200" height="800"><span class="bi">{icon(ic)}</span><h3>{E(t)}</h3><span class="ba">{icon("arrow")}</span></a>' for i, (h, f, ic, t, c) in enumerate(BENTO))
 STEPS = [('truck', 'Bring your scrap', 'Drop it at any of our three yards.'), ('scale', 'Weigh it', 'On certified scales, in front of you.'),
          ('tag', 'See the price', 'Know the price before you sell.'), ('cash', 'Get paid', 'Walk away with cash.')]
@@ -185,9 +184,15 @@ lic = ''.join(f'<li class="rv" style="--d:{i*70}ms">{icon(ic)}<b>{E(t)}</b><span
 GROUP = [('Dinkargo', '30106', 'Batu Kawa, Kuching'), ('Dinkargo Recycle Sdn Bhd', '532252-M', '14th Mile, Kuching'), ('Pacific Vistary Cycle Berhad', '1028887-A', 'Demak Laut, Kuching'),
          ('Pacific Recycle Berhad', '637868-D', 'Port Klang, Selangor'), ('DNS Waste Management Sdn Bhd', '711320-K', 'Batu Kitang, Kuching')]
 grp = ''.join(f'<li class="rv" style="--d:{i*70}ms">{icon("factory")}<span><b>{E(n)}</b><small>{E(r)}</small>{icon("pin", "ic sm")}{E(c)}</span></li>' for i, (n, r, c) in enumerate(GROUP))
+FSTEPS = [('truck', 'Incoming material', 'Scrap arrives at our yard and is weighed.'),
+          ('boxes', 'Sorting or grading', 'Split into non-ferrous, ferrous, paper, plastic and other waste.'),
+          ('gear', 'Processing', 'Bundled, pressed or cut.'),
+          ('tag', 'Packing', 'Into jumbo bags, bundles or blocks.'),
+          ('factory', 'Delivery', 'To steel mills, aluminium mills and more.')]
+fsteps = ''.join(f'<li class="rv" style="--d:{i*110}ms"><span class="fn">{i+1:02d}</span>{icon(ic, "ic si")}<div><h3>{E(h)}</h3><p>{E(t)}</p></div></li>' for i, (ic, h, t) in enumerate(FSTEPS))
 WASTE = [("Waste paper", "8,000 metric tonnes"), ("Scrap iron", "1,880 metric tonnes"), ("Scrap", "1,000 metric tonnes"),
          ("Used battery", "350,000 metric tonnes"), ("Plastic scrap", "150,000 metric tonnes"), ("Used glass bottle", "1,000,000 pieces")]
-page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching, Sarawak: the founder's welcome, the birth of the company, its nature of business, slogan, motto, vision, objective and policy, its story as a timeline, what it does, its board of directors, licences, group of companies, client buyers and the waste it collected in 2012.", ph([('index.html', 'Home'), (None, 'About us')], 'Welcome to Dinkargo', pic('about2.jpg', 'Dinkargo yard', 'hp')) + f'''
+page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching, Sarawak: the founder's welcome, the birth of the company, its nature of business, slogan, motto, vision, objective and policy, its story as a timeline, what it does, its board of directors, licences, group of companies, client buyers and the waste it collected in 2012.", ph([('index.html', 'Home'), (None, 'About us')], 'About us', pic('about2.jpg', 'Dinkargo yard', 'hp')) + f'''
 <section class="band"><div class="wrap welcome">
  {pic('about.jpg', 'Mr. Dennis Law')}
  <blockquote>
@@ -209,6 +214,11 @@ page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching
   <p>We buy scrap in any form and any quantity. Everything is weighed on certified scales in front of you, and our prices are available before any deal. Fairness got us where we are today.</p>
  </div>
  {pic('facilities_2.jpg', 'Excavator with electromagnet at the Dinkargo yard', 'pic rv rimg')}
+</div></section>
+<section class="band alt" id="process"><div class="wrap">
+ <div class="sh rv"><p class="eyebrow">How we process</p><h2>From scrap to mill</h2></div>
+ <ol class="vflow">{fsteps}</ol>
+ <p class="vnote rv">{icon('recycle')}<span>Waste that can&rsquo;t be recycled goes to landfill or a recovery plant, as scheduled or non-scheduled waste.</span></p>
 </div></section>
 <section class="band"><div class="wrap">
  <dl class="vals">
@@ -248,7 +258,7 @@ page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching
 
 # ================= Purchased items =================
 rows = ''.join(f'<tr><td class="n">{x["no"]}</td><td>{E(x["serial"])}</td><td>{E(x["name"])}</td><td>{E(x["code"])}</td></tr>' for x in ITEMS)
-page('items.html', 'Purchased items', 'The list of 152 waste and scrap items purchased by Dinkargo Recycle, with serial numbers and coding numbers, and a search box.', ph([('index.html', 'Home'), ('items.html', 'What we recycle'), (None, 'Purchased items')], 'List of purchased items', pic('facilities_12.jpg', 'Weighing scale', 'hp')) + f'''
+page('items.html', 'All items we buy', 'The list of 152 waste and scrap items purchased by Dinkargo Recycle, with serial numbers and coding numbers, and a search box.', ph([('index.html', 'Home'), ('items.html', 'What we recycle'), (None, 'All items we buy')], 'All items we buy', pic('facilities_12.jpg', 'Weighing scale', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <div class="tools">
   <input id="q" type="search" placeholder="Search items" aria-label="Search items">
@@ -257,24 +267,8 @@ page('items.html', 'Purchased items', 'The list of 152 waste and scrap items pur
  <div class="scroll"><table id="items"><thead><tr><th>No.</th><th>Serial no.</th><th>Name of items</th><th>Coding no.</th></tr></thead><tbody>{rows}</tbody></table></div>
 </div></section>''')
 
-# ================= Flow chart =================
-FLOWMATS = [('non-ferrous.html', 'non_8.jpg', 'Non-ferrous'), ('ferrous.html', 'ferrous_1.jpg', 'Ferrous'), ('paper.html', 'paper_11.jpg', 'Paper'), ('plastic.html', 'plastic_3.jpg', 'Plastic')]
-FSTEPS = [('truck', 'Incoming material', 'Scrap arrives at our yard and is weighed.'),
-          ('boxes', 'Sorting or grading', 'Split into non-ferrous, ferrous, paper, plastic and other waste.'),
-          ('gear', 'Processing', 'Bundled, pressed or cut.'),
-          ('tag', 'Packing', 'Into jumbo bags, bundles or blocks.'),
-          ('factory', 'Delivery', 'To steel mills, aluminium mills and more.')]
-fsteps = ''.join(f'<li class="rv" style="--d:{i*110}ms"><span class="fn">{i+1:02d}</span>{icon(ic, "ic si")}<div><h3>{E(h)}</h3><p>{E(t)}</p></div></li>' for i, (ic, h, t) in enumerate(FSTEPS))
-page('flow.html', 'Flow chart of process', 'The flow chart of process for Dinkargo Recycle: incoming material, sorting, processing, packing and delivery, with links to the process pages for non-ferrous metals, ferrous metals, paper and plastic.', ph([('index.html', 'Home'), (None, 'Our process')], 'Flow chart of process', pic('facilities_4.jpg', 'Press machine', 'hp')) + f'''
-<section class="band"><div class="wrap">
- <div class="sh rv"><p class="eyebrow">From scrap to mill</p><h2>How material moves through our yard</h2></div>
- <ol class="vflow">{fsteps}</ol>
- <p class="vnote rv">{icon('recycle')}<span>Waste that can&rsquo;t be recycled goes to landfill or a recovery plant, as scheduled or non-scheduled waste.</span></p>
-</div></section>
-<section class="band alt"><div class="wrap">
- <div class="sh rv"><p class="eyebrow">See each process</p><h2>Pick a material</h2></div>
- {mat_cards(FLOWMATS)}
-</div></section>''')
+# ================= Old flow chart URL =================
+open(OUT + 'flow.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=about.html#process"><title>Moved</title><meta name="claude:search" content="Redirects to the process section of the About us page."></head><body><a href="about.html#process">How we process material</a></body></html>')
 
 # ================= Material pages =================
 def mat_page(file, title, h1, art, pre, groups):
@@ -283,13 +277,13 @@ def mat_page(file, title, h1, art, pre, groups):
  {proc(groups, pre)}
 </div></section>''')
 
-mat_page('ferrous.html', 'Ferrous metals', 'Types of ferrous metal', 'ferrous_1.jpg', 'ferrous',
+mat_page('ferrous.html', 'Ferrous metals', 'Ferrous metals', 'ferrous_1.jpg', 'ferrous',
          [('Scrap iron process (1)', [1, 2, 3]), ('Scrap iron process (2)', [4, 5, 6]), ('Scrap iron process (3)', [7, 8, 9])])
-mat_page('non-ferrous.html', 'Non-ferrous metals', 'Non-ferrous items', 'non_8.jpg', 'non',
+mat_page('non-ferrous.html', 'Non-ferrous metals', 'Non-ferrous metals', 'non_8.jpg', 'non',
          [('Used battery process', [1, 3, 2]), ('Stainless steel 304 process', [4, 5, 6]), ('Aluminium can process', [7, 8, 9])])
-mat_page('paper.html', 'Recycle paper', 'Recycle paper', 'paper_11.jpg', 'paper',
+mat_page('paper.html', 'Paper', 'Paper', 'paper_11.jpg', 'paper',
          [('Old corrugated carton process', [1, 2, 3]), ('Old newspaper process', [10, 11, 12]), ('Mix paper process', [4, 5, 6]), ('Black & white paper process', [7, 8, 9])])
-mat_page('plastic.html', 'Recycle plastic & glass bottle', 'Recycle plastic & glass bottle', 'plastic_3.jpg', 'plastic',
+mat_page('plastic.html', 'Plastic & glass bottles', 'Plastic & glass bottles', 'plastic_3.jpg', 'plastic',
          [('Plastic process: PET', [1, 2, 3]), ('Plastic process: HDPE', [4, 5, 6])])
 
 # ================= Galleries =================
@@ -299,7 +293,7 @@ GAL = [('nf', 'Blocks of aluminium ready for export'), ('ctr', 'Export container
        ('press', 'Waste aluminium after hard press'), ('nf', 'Waste aluminium ready for container'), ('truck', 'Waste item received from factory'), ('ctr', 'Newspaper loading in container'),
        ('pa', 'Newspaper from customer'), ('pa', 'Sorting paper process'), ('pa', 'Old corrugated carton final progress'), ('press', 'Compacting OCC into bundle'),
        ('can', 'Compacting aluminium can into block'), ('bat', 'Loading batteries in progress')]
-page('galleries.html', 'Galleries', "A gallery of Dinkargo Recycle's business activities in Kuching: baling paper, pressing aluminium, copper with PVC, loading batteries and export containers.", ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Galleries')], 'Our business activities', pic('activities_3.jpg', 'Export containers', 'hp')) + f'''
+page('galleries.html', 'Galleries', "A gallery of Dinkargo Recycle's business activities in Kuching: baling paper, pressing aluminium, copper with PVC, loading batteries and export containers.", ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Galleries')], 'Galleries', pic('activities_3.jpg', 'Export containers', 'hp')) + f'''
 <section class="band"><div class="wrap">
  {ptiles([(f'activities_{n}.jpg', h) for n, (k, h) in zip(GN, GAL)])}
 </div></section>''')
@@ -314,7 +308,7 @@ EQ = [('exc', 'Electromagnet excavator'), ('exc', 'Excavator with electromagnet'
       ('truck', 'Roll on roll off'), ('scale', 'Weighing scale - 50 ton'), ('scale', "3 ton 5' x 10'"), ('scale', "Weighing scale 5' x 5'"), ('scale', '50 ton platform'),
       ('scale', '100 kg'), ('scale', 'Weighing scale - 500 kg'), ('cut', 'Cutting machine (model JIG400Q)'), ('press', 'Soft press machine - 60 ton'), ('press', 'Hard press machine'),
       ('wash', 'Bottle washing machine'), ('scale', 'Weighing scale - 30 ton'), ('cut', 'Crocodile cutter'), ('fork', 'Forklift'), ('press', 'Hard press machine'), ('press', 'Soft press machine - 120 ton')]
-page('facilities.html', 'Machinery and facilities', 'The machineries, facilities, vehicles and scales of Dinkargo Recycle, with units and sets, and a gallery of the equipment.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Machinery & facilities')], 'Machineries & facilities', pic('facilities_7.jpg', 'Roll on roll off lorry', 'hp')) + f'''
+page('facilities.html', 'Machinery and facilities', 'The machineries, facilities, vehicles and scales of Dinkargo Recycle, with units and sets, and a gallery of the equipment.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Machinery & facilities')], 'Machinery & facilities', pic('facilities_7.jpg', 'Roll on roll off lorry', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <div class="sh rv"><p class="eyebrow">Our equipment</p><h2>Built to handle any load</h2><p>Cutters, presses, a fleet of lorries and certified scales up to 50 tonnes, across our three yards.</p></div>
  <div class="fleet3">{fleet}</div>
@@ -329,7 +323,7 @@ JOBS = [("Admin / admin cum account assistant", "Batu Kawa branch", ["Female wit
         ("Excavator", "14th Mile HQ", ["At least 1 year experience.", "Mature and reliable."]),
         ("General worker", "14th Mile HQ / Batu Kawa branch", [])]
 jobs = ''.join(f'<div class="jrow"><div><h3>{E(h)}</h3><div class="where">{E(w)}</div></div><div>' + (('<ul>' + ''.join(f'<li>{E(x)}</li>' for x in l) + '</ul>') if l else '') + '</div></div>' for h, w, l in JOBS)
-page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recycle: admin cum account assistant, lorry driver, excavator and general worker, and how to apply.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Career')], 'Career with Dinkargo', pic('facilities_3.jpg', 'Forklift', 'hp')) + f'''
+page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recycle: admin cum account assistant, lorry driver, excavator and general worker, and how to apply.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Career')], 'Career', pic('facilities_3.jpg', 'Forklift', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <h2>Immediate vacancies</h2>
  <div class="jlist">{jobs}</div>
@@ -339,7 +333,7 @@ page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recyc
 # ================= Contact =================
 offices = ''.join(f'<article class="office"><h3>{E(t)}</h3><p>{E(a)}</p><dl><dt>Enquiry</dt><dd>{E(e)}</dd><dt>Phone</dt><dd>{E(p)}</dd><dt>Fax</dt><dd>{E(f)}</dd></dl></article>' for t, h, a, e, p, f in OFFICES)
 HOT = open(B + 'hot.js').read()
-page('contact.html', 'Contact Dinkargo', 'Contact page for Dinkargo Recycle with the address, enquiry, phone and fax numbers of its head office and two branches in Kuching, Sarawak, and a message form.', ph([('index.html', 'Home'), (None, 'Contact')], 'Contacts', pic('facilities_6.jpg', 'Dinkargo lorries', 'hp')) + f'''
+page('contact.html', 'Contact Dinkargo', 'Contact page for Dinkargo Recycle with the address, enquiry, phone and fax numbers of its head office and two branches in Kuching, Sarawak, and a message form.', ph([('index.html', 'Home'), (None, 'Contact')], 'Contact', pic('facilities_6.jpg', 'Dinkargo lorries', 'hp')) + f'''
 <section class="band dark"><div class="wrap">
  <div class="offices" style="margin-top:0">{offices}</div>
  <form id="f" novalidate>

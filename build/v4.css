@@ -264,3 +264,4 @@
  header nav.open [aria-current=page]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px}
 }
 @media(max-width:900px){.top .tcta,.top .tcall{display:none}}
+#process{scroll-margin-top:72px}
