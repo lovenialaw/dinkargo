@@ -222,7 +222,10 @@ LIC = [('shield', 'Police licences', 'Polis Diraja Malaysia', 'https://www.rmp.g
        ('factory', 'CIDB licence', 'Construction Industry Development Board Malaysia', 'https://www.cidb.gov.my'),
        ('check', 'UPKJ licence', 'Unit Pendaftaran Kontraktor dan Juruperunding, Sarawak', 'https://www.sarawak.gov.my/web/home/p_service_catalogue/595'),
        ('leaf', 'Certificates', 'Sijil Penghargaan and letter of appointment', '')]
-lic = ''.join(f'<li class="rv" style="--d:{i*70}ms">{icon(ic)}<b>{E(t)}</b>' + (f'<span>Licensed by {E(d)}</span>' if u else (f'<span>{E(d)}</span>' if d else '')) + (ext(u, 'Official website') if u else '') + '</li>' for i, (ic, t, d, u) in enumerate(LIC))
+LOGOS = {'Police licences': 'logo_pdrm.png', 'Ministry of Finance certificate': 'logo_mof.png', 'CIDB licence': 'logo_cidb.png'}
+def licmark(t, ic):
+    return f'<span class="lgo"><img src="img/{LOGOS[t]}" alt="" loading="lazy"></span>' if t in LOGOS else icon(ic)
+lic = ''.join(f'<li class="rv" style="--d:{i*70}ms">{licmark(t, ic)}<b>{E(t)}</b>' + (f'<span>Licensed by {E(d)}</span>' if u else (f'<span>{E(d)}</span>' if d else '')) + (ext(u, 'Official website') if u else '') + '</li>' for i, (ic, t, d, u) in enumerate(LIC))
 GROUP = [('Dinkargo', '30106', 'Lot 357, Kampung Stapok - Segedup, Jalan Batu Kawa, 93250 Kuching, Sarawak'),
          ('Dinkargo Recycle Sdn Bhd', '532252-M', 'Lot 915, Block 4, Sentah-Segu Land District, 14th Mile Jalan Kuching Serian, 93250 Kuching, Sarawak'),
          ('Pacific Vistary Cycle Berhad', '1028887-A', 'Lot 1243, Block 8, Demak Laut Industrial Park, 93050 Kuching, Sarawak'),

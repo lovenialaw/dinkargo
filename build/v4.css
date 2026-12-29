@@ -374,3 +374,6 @@
 .lic li>svg{width:46px;height:46px;padding:11px;border-radius:14px;background:light-dark(#e4f3e8,#173a25)}
 .lic .xa{width:14px;height:14px}
 .sm{display:inline-block;vertical-align:-2px;margin-right:4px}
+.lgo{display:grid;place-items:center;width:88px;height:88px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:6px;box-sizing:border-box}
+.lgo img{max-width:100%;max-height:100%;object-fit:contain}
+.lgo img{width:100%;height:100%}
