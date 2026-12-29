@@ -31,7 +31,7 @@ def scene(k, bg='#224422'):
 OFFICES = [
  ("Head office","14th Mile, Kuching-Serian Road","No. 915, Block 4, Sentah-Segu Land District, 14th Miles, Kuching-Serian Road, 93250 Kuching, Sarawak","016-889 7257 (Mr. Amin Daniel Law Bin Abdullah)","082-618 257 / 619 257","082-628 257"),
  ("Branch","Demak Laut Industrial Park","Lot 1243, Block 8, Demak Laut Industrial Park, 93050 Kuching, Sarawak","016-889 8257 (Mr. Nenting Law)","082-435 257","082-434 257"),
- ("Branch","Batu Kawa","Lot 357, Kampung Stapok @ Kampung Segedup, Batu Kawa, 93250 Kuching, Sarawak","016-889 3257 (Mr. Chong Nyian Ming)","082-683 531","082-687 252"),
+ ("Branch","Batu Kawa","Lot 357, Kampung Stapok @ Kampung Segedup, Batu Kawa, 93250 Kuching, Sarawak","016-889 3257 (Mr. Alexander Law Tong Fook)","082-683 531","082-687 252"),
 ]
 BUYERS = [
  ("Malaysian Newsprint Industries Sdn Bhd","Selangor","Paper"),
