@@ -105,66 +105,71 @@ def mat_cards(items):
         f'<a href="{h}"><article class="mat">{pic(k, t)}<div class="in"><h3>{E(t)}</h3></div></article></a>' for h, k, t in items) + '</div>'
 
 # ================= Home =================
-SERV = [('iron', 'Ferrous metals', 'ferrous.html'), ('recycle', 'Non-ferrous metals', 'non-ferrous.html'),
-        ('paper', 'Paper', 'paper.html'), ('bottle', 'Plastic & glass bottles', 'plastic.html'),
-        ('cable', 'Copper & cables', 'items.html'), ('chip', 'Electronic waste', 'items.html'),
-        ('gear', 'Used machinery', 'items.html'), ('bin', 'Disposal', 'contact.html')]
-serv = ''.join(f'<a class="svc" href="{h}">{icon(i, "sic")}<h3>{E(t)}</h3></a>' for i, t, h in SERV)
-WHY = [('boxes', 'Any form, any quantity'), ('truck', 'Our own machinery and fleet'), ('tag', 'Prices before you sell'), ('recycle', 'Total waste management')]
-why = ''.join(f'<li>{icon(i)}<span>{E(t)}</span></li>' for i, t in WHY)
-STEPS = [('Bring your scrap', 'To any of our three yards.'), ('Weigh it', 'On certified scales, in front of you.'),
-         ('See the price', 'Before you agree to sell.'), ('Get paid', 'Cash for your scrap.')]
-steps = ''.join(f'<li><b>{n}</b><h3>{E(h)}</h3><p>{E(t)}</p></li>' for n, (h, t) in enumerate(STEPS, 1))
-locs = ''.join(f'<li>{icon("pin")}<span><b>{E(h)}</b>{E(p)}</span></li>' for t, h, a_, e, p, f in OFFICES)
-page('index.html', 'Dinkargo Recycle', 'Home page of Dinkargo Recycle, a scrap recycling company in Kuching, Sarawak. It shows what the company recycles as icon cards, why to choose it, how selling scrap works, photos of its work, its three yards and a message form, in Dinkargo green.', f'''
-<section class="hero2 big" style="--img:url(img/activities_1.jpg)"><div class="wrap">
- <h1>Reduce, reuse, refill <span>& recycle</span></h1>
- <p>We buy scrap metal, paper, plastic and glass bottles in Kuching.</p>
- <div class="btns"><a class="cta" href="contact.html">Contact us</a><a class="ghost" href="items.html">What we buy</a></div>
-</div></section>
-<section class="trust"><div class="wrap">
- <div>{icon('shield')}<span>Approved by<b>KDN Bukit Aman</b></span></div>
- <div>{icon('calendar')}<span>Recycling<b>since 1991</b></span></div>
- <div>{icon('scale')}<span>Certified<b>weighing scales</b></span></div>
- <div>{icon('pin')}<span>Three yards<b>in Kuching</b></span></div>
-</div></section>
+WORDS = ['scrap metal', 'paper', 'plastic', 'glass bottles']
+rot = ''.join(f'<span{" class=on" if i == 0 else ""}>{E(w)}</span>' for i, w in enumerate(WORDS))
+SLIDES = ['activities_1.jpg', 'facilities_2.jpg', 'activities_3.jpg']
+slides = ''.join(f'<img src="img/{f}" alt="" width="1200" height="800"{" class=on" if i == 0 else ""}>' for i, f in enumerate(SLIDES))
+MARQ = ['Ferrous', 'Non-ferrous', 'Copper', 'Aluminium', 'Stainless steel', 'Cardboard', 'Newspaper', 'PET bottles', 'HDPE', 'Glass bottles', 'E-waste', 'Used machinery']
+marq = ''.join(f'<li>{icon("recycle")}{E(m)}</li>' for m in MARQ)
+STATS = [(1991, '', 'Founded in Kuching', False), (152, '', 'Approved items', True), (3, '', 'Yards across Kuching', True), (100, '%', 'Weighed in front of you', True)]
+stats = ''.join(f'<div class="stat rv" style="--d:{i*90}ms"><b data-n="{n}" data-s="{sx}">{n if not c else 0}{sx}</b><span>{E(t)}</span></div>' for i, (n, sx, t, c) in enumerate(STATS))
+BENTO = [('ferrous.html', 'ferrous_1.jpg', 'iron', 'Ferrous metals', 'big'),
+         ('non-ferrous.html', 'non_7.jpg', 'recycle', 'Non-ferrous metals', ''),
+         ('paper.html', 'paper_1.jpg', 'paper', 'Paper', ''),
+         ('plastic.html', 'plastic_1.jpg', 'bottle', 'Plastic & glass', 'wide'),
+         ('items.html', 'activities_10.jpg', 'cable', 'Copper & cables', 'wide'),
+         ('facilities.html', 'facilities_4.jpg', 'gear', 'Used machinery', 'wide')]
+bento = ''.join(f'<a class="bt rv {c}" href="{h}" style="--d:{i*70}ms"><img src="img/{f}" alt="" loading="lazy" width="1200" height="800"><span class="bi">{icon(ic)}</span><h3>{E(t)}</h3><span class="ba">{icon("arrow")}</span></a>' for i, (h, f, ic, t, c) in enumerate(BENTO))
+STEPS = [('truck', 'Bring your scrap', 'Drop it at any of our three yards.'), ('scale', 'Weigh it', 'On certified scales, in front of you.'),
+         ('tag', 'See the price', 'Know the price before you sell.'), ('cash', 'Get paid', 'Walk away with cash.')]
+steps = ''.join(f'<li class="rv" style="--d:{i*120}ms"><span class="sn">{i+1:02d}</span>{icon(ic, "ic si")}<h3>{E(h)}</h3><p>{E(t)}</p></li>' for i, (ic, h, t) in enumerate(STEPS))
+STRIP = ['activities_3.jpg', 'activities_4.jpg', 'activities_5.jpg', 'activities_7.jpg', 'activities_8.jpg', 'activities_9.jpg', 'activities_11.jpg', 'activities_12.jpg', 'activities_13.jpg']
+strip = ''.join(f'<li><img src="img/{f}" alt="" loading="lazy" width="1200" height="800"></li>' for f in STRIP)
+locs = ''.join(f'<li class="rv" style="--d:{i*90}ms">{icon("pin")}<span><b>{E(h)}</b>{E(p)}</span></li>' for i, (t, h, a_, e, p, f) in enumerate(OFFICES))
+page('index.html', 'Dinkargo Recycle', 'Home page of Dinkargo Recycle, a scrap recycling company in Kuching, Sarawak. A full-screen animated photo hero with a rotating headline, a moving strip of materials, counting stats, a photo grid of what the company recycles, a four-step process, a scrolling photo reel, a quote, the three yards and a message form, in Dinkargo green.', f"""
+<section class="hx">
+ <div class="hx-bg" aria-hidden="true">{slides}</div>
+ <div class="wrap hx-in">
+  <p class="eyebrow up" style="--d:0ms">Kuching, Sarawak · since 1991</p>
+  <h1><span class="ln"><span class="up" style="--d:120ms">We turn</span></span><span class="ln rotw"><span class="up" style="--d:240ms"><span class="rot" aria-live="off">{rot}</span></span></span><span class="ln"><span class="up" style="--d:360ms">into <em>value.</em></span></span></h1>
+  <p class="lead up" style="--d:480ms">Reduce, reuse, refill and recycle. Bring it in, see it weighed, get paid.</p>
+  <div class="btns up" style="--d:600ms"><a class="cta" href="contact.html">Contact us {icon('arrow')}</a><a class="ghost" href="items.html">What we buy</a></div>
+ </div>
+ <div class="hx-ring" aria-hidden="true">{icon('recycle')}</div>
+ <a class="hx-cue" href="#more" aria-label="Scroll down"><span></span></a>
+</section>
+<div class="marq" aria-hidden="true"><ul>{marq}{marq}</ul></div>
+<section class="stats" id="more"><div class="wrap">{stats}</div></section>
 <section class="band"><div class="wrap">
- <h2 class="shead">What we recycle</h2>
- <div class="svcs">{serv}</div>
+ <div class="sh rv"><p class="eyebrow">What we recycle</p><h2>Every material has a second life</h2></div>
+ <div class="bento">{bento}</div>
 </div></section>
-<section class="whyb"><div class="wrap whyg">
- <div><h2>Why Dinkargo</h2><ul class="why">{why}</ul></div>
- {pic('facilities_2.jpg', 'Excavator with electromagnet at the Dinkargo yard', 'pic whyp')}
+<section class="process"><div class="wrap">
+ <div class="sh rv"><p class="eyebrow">How it works</p><h2>Scrap to cash in four steps</h2></div>
+ <ol class="flow4"><span class="fline" aria-hidden="true"><i></i></span>{steps}</ol>
 </div></section>
-<section class="band"><div class="wrap">
- <h2 class="shead">How it works</h2>
- <ol class="hsteps">{steps}</ol>
+<section class="reel" aria-label="Our work"><div class="wrap sh rv"><p class="eyebrow">Our work</p><h2>Inside the yard</h2><a class="more" href="galleries.html">View galleries {icon('arrow')}</a></div>
+ <div class="rtrack"><ul>{strip}{strip}</ul></div>
+</section>
+<section class="qx" style="--img:url(img/facilities_8.jpg)"><div class="wrap rv">
+ {icon('quote', 'ic qm')}
+ <blockquote>Recycle waste items today for a better and healthier tomorrow.</blockquote>
+ <p class="who"><img src="img/about.jpg" alt="" width="1200" height="800" class="av">Mr. Dennis Law</p>
 </div></section>
-<section class="band alt"><div class="wrap trio">
- <a class="card3" href="galleries.html">
-  <h3>Our work {icon('arrow', 'ic go')}</h3>
-  <div class="duo">{pic('activities_10.jpg', 'Waste aluminium after hard press')}{pic('activities_3.jpg', 'Export containers')}</div>
- </a>
- <figure class="card3 qcard">
-  <blockquote>Recycle waste items today for a better and healthier tomorrow.</blockquote>
-  <figcaption class="who">{pic('about.jpg', 'Mr. Dennis Law', 'av')}<b>Mr. Dennis Law</b></figcaption>
- </figure>
- <a class="card3" href="contact.html">
-  <h3>Our yards {icon('arrow', 'ic go')}</h3>
-  <ul class="locs">{locs}</ul>
- </a>
+<section class="band"><div class="wrap yards">
+ <div class="rv"><p class="eyebrow">Find us</p><h2>Three yards across Kuching</h2><ul class="locs2">{locs}</ul><a class="cta" href="contact.html">Get directions {icon('arrow')}</a></div>
+ <div class="ymap rv" style="--d:150ms" aria-hidden="true"><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span></div>
 </div></section>
-<section class="band"><div class="wrap enqg">
- <form id="f" novalidate class="eform">
-  <h2>Send us a message</h2>
-  <label>Name<input id="name" name="name" autocomplete="name" required></label>
-  <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-  <label class="full">Message<textarea id="message" name="message" required></textarea></label>
-  <button class="cta full" type="submit">Send</button>
-  <p id="sent" role="status" class="full"></p>
+<section class="ctax"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap rv">
+ <h2>Got scrap? Let&rsquo;s talk.</h2>
+ <form id="f" novalidate class="xform">
+  <input id="name" name="name" autocomplete="name" required placeholder="Name" aria-label="Name">
+  <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email" aria-label="Email">
+  <textarea id="message" name="message" required placeholder="What do you have?" aria-label="Message"></textarea>
+  <button class="cta" type="submit">Send {icon('arrow')}</button>
+  <p id="sent" role="status"></p>
  </form>
- {pic('activities_13.jpg', 'Dinkargo team loading a container', 'pic eimg')}
-</div></section>''', extra_js=open(B + 'hot.js').read())
+</div></section>""", extra_js=open(B + 'hot.js').read())
 
 # ================= About =================
 WASTE = [("Waste paper", "8,000 metric tonnes"), ("Scrap iron", "1,880 metric tonnes"), ("Scrap", "1,000 metric tonnes"),

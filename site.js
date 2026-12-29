@@ -76,3 +76,46 @@ if (form) {
     });
   }
 }
+
+// Motion: reveals, counters, hero slideshow, rotating word, sticky header, step line
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const de = document.documentElement;
+  de.classList.add('js');
+  // Auto-reveal sections on inner pages
+  document.querySelectorAll('main > section:not(.hx):not(.hero2):not(.marq) > .wrap > *').forEach((el, i) => {
+    if (!el.closest('.rv') && !el.querySelector('.rv')) { el.classList.add('rv'); }
+  });
+  const count = el => {
+    const n = +el.dataset.n, sx = el.dataset.s || '';
+    if (still) { el.textContent = n + sx; return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(n * e) + sx;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll?.('[data-n]').forEach(count);
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv, .flow4').forEach(el => io.observe(el));
+  requestAnimationFrame(() => de.classList.add('ready'));
+
+  if (!still) {
+    const cycle = (sel, ms) => {
+      const box = document.querySelector(sel); if (!box) return;
+      const kids = [...box.children]; let i = 0;
+      setInterval(() => { kids[i].classList.remove('on'); i = (i + 1) % kids.length; kids[i].classList.add('on'); }, ms);
+    };
+    cycle('.hx-bg', 6000);
+    cycle('.rot', 2200);
+  }
+  const top = document.querySelector('.top');
+  const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
