@@ -12,7 +12,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800}
 h1{font-size:clamp(32px,4.2vw,46px)}
 h2{font-size:clamp(30px,3.6vw,44px)}
@@ -38,7 +38,7 @@ nav a:hover,nav a:focus-visible{background:var(--steel2);color:#fff}
 .cta:hover{filter:brightness(1.08)}
 .ghost{color:#fff;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:8px;border:2px solid #8fd4ad;display:inline-block}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#menu{display:none;background:none;border:2px solid #8fd4ad;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px "Noto Sans",sans-serif}
+#menu{display:none;background:none;border:2px solid #8fd4ad;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px "Inter",sans-serif}
 @media(max-width:900px){#menu{display:block}nav{display:none;width:100%;padding-bottom:12px}nav.open{display:flex;flex-direction:column}nav a{padding:12px}}
 
 /* hero */
@@ -143,9 +143,9 @@ td:first-child{font-weight:600}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;background:var(--panel);color:var(--ink);padding:24px;border-radius:14px}
 form .full{grid-column:1/-1}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,textarea{font:16px "Noto Sans",sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input,textarea{font:16px "Inter",sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 textarea{min-height:120px;resize:vertical}
-button.cta{border:0;font:700 16px "Noto Sans",sans-serif;cursor:pointer;min-height:44px;justify-self:start}
+button.cta{border:0;font:700 16px "Inter",sans-serif;cursor:pointer;min-height:44px;justify-self:start}
 #sent{margin:0;align-self:center;color:var(--accink);font-weight:600}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
 
@@ -206,7 +206,7 @@ nav a[aria-current=page],nav .dd.on>a{background:var(--steel2);color:#fff}
 
 .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
 .tools input{flex:1 1 260px}
-.tools select{font:16px "Noto Sans",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.tools select{font:16px "Inter",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
 #count{color:var(--soft);font-size:15px}
 td.n{color:var(--soft);font-variant-numeric:tabular-nums}
 .band.alt{background:var(--panel);border-block:1px solid var(--line)}
@@ -272,7 +272,7 @@ h1,h2,h3{color:var(--head)}
 #lb{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 #lb::backdrop{background:rgba(0,0,0,.85)}
 #lb img{display:block;max-width:100%;max-height:86vh;margin:auto;border-radius:8px}
-#lb button{position:fixed;top:12px;right:12px;min-height:44px;min-width:44px;border:0;border-radius:8px;background:#fff;color:#224422;font:700 16px "Noto Sans",sans-serif;cursor:pointer}
+#lb button{position:fixed;top:12px;right:12px;min-height:44px;min-width:44px;border:0;border-radius:8px;background:#fff;color:#224422;font:700 16px "Inter",sans-serif;cursor:pointer}
 @media(max-width:600px){.ph .hp{max-width:none}}
 figure.tile{margin:0}
 /* header banners with background photo */
@@ -837,3 +837,9 @@ figure.card3{margin:0}
 .lgo img{max-width:100%;max-height:100%;object-fit:contain}
 .lgo img{width:100%;height:100%}
 .blogo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:5px;box-sizing:border-box}.blogo img{width:100%;height:100%;object-fit:contain}
+/* professional type */
+body{font-family:"Inter",system-ui,sans-serif;letter-spacing:-.005em}
+h1,h2,h3,.stat b,.hx h1{font-family:"Inter",system-ui,sans-serif;letter-spacing:-.025em}
+h1,h2{font-weight:800}
+h3{font-weight:700}
+.eyebrow{letter-spacing:.12em}
