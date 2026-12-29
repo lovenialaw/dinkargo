@@ -7,12 +7,10 @@ exec(open(os.path.join(BUILD_DIR, 'icons.py')).read())
 # ---------- layout ----------
 NAV = [
  ('index.html', 'Home', None),
- ('about.html', 'About', [('about.html', 'About us'), ('items.html', 'Purchased items'), ('flow.html', 'Flow chart of process'),
-                          ('ferrous.html', 'Ferrous metals'), ('non-ferrous.html', 'Non-ferrous metals'),
-                          ('paper.html', 'Recycle paper'), ('plastic.html', 'Recycle plastic & glass bottle')]),
- ('galleries.html', 'Galleries', None),
- ('facilities.html', 'Machinery & facilities', None),
- ('career.html', 'Career', None),
+ ('about.html', 'About', [('about.html', 'About us'), ('facilities.html', 'Machinery & facilities'), ('galleries.html', 'Galleries'), ('career.html', 'Career')]),
+ ('items.html', 'What we recycle', [('items.html', 'Purchased items'), ('ferrous.html', 'Ferrous metals'), ('non-ferrous.html', 'Non-ferrous metals'),
+                          ('paper.html', 'Paper'), ('plastic.html', 'Plastic & glass bottles')]),
+ ('flow.html', 'Our process', None),
  ('contact.html', 'Contact', None),
 ]
 AC = ' aria-current="page"'
@@ -31,8 +29,8 @@ LOGO = '<img src="logo.png" alt="Dinkargo" width="97" height="48">'
 
 FOOT = f'''<footer class="foot2"><div class="wrap fgrid">
  <div><a class="logo" href="index.html">{'<img src="logo.png" alt="Dinkargo" width="97" height="48">'}<span>Dinkargo Recycle</span></a></div>
- <div><h3>We recycle</h3><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Paper</a><a href="plastic.html">Plastic & glass bottle</a></div>
- <div><h3>Company</h3><a href="about.html">About us</a><a href="items.html">Purchased items</a><a href="galleries.html">Galleries</a><a href="career.html">Career</a></div>
+ <div><h3>What we recycle</h3><a href="items.html">Purchased items</a><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Paper</a><a href="plastic.html">Plastic & glass bottles</a></div>
+ <div><h3>Company</h3><a href="about.html">About us</a><a href="flow.html">Our process</a><a href="facilities.html">Machinery & facilities</a><a href="galleries.html">Galleries</a><a href="career.html">Career</a></div>
  <div><h3>Head office</h3><p>{icon('pin','fi')}14th Miles, Kuching-Serian Road, 93250 Kuching</p><p>{icon('phone','fi')}082-618 257</p><p>{icon('mail','fi')}dinkargo@yahoo.com</p></div>
 </div><div class="fbar"><div class="wrap">© <span id="yr"></span> Dinkargo Recycle Sdn. Bhd. (532252-M). All rights reserved.</div></div></footer>
 <div class="mbar"><a class="mcall" href="tel:+6082618257">{icon('phone')}Call 082-618 257</a><a class="mquote" href="contact.html">{icon('mail')}Contact us</a></div>'''
@@ -250,7 +248,7 @@ page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching
 
 # ================= Purchased items =================
 rows = ''.join(f'<tr><td class="n">{x["no"]}</td><td>{E(x["serial"])}</td><td>{E(x["name"])}</td><td>{E(x["code"])}</td></tr>' for x in ITEMS)
-page('items.html', 'Purchased items', 'The list of 152 waste and scrap items purchased by Dinkargo Recycle, with serial numbers and coding numbers, and a search box.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Purchased items')], 'List of purchased items', pic('facilities_12.jpg', 'Weighing scale', 'hp')) + f'''
+page('items.html', 'Purchased items', 'The list of 152 waste and scrap items purchased by Dinkargo Recycle, with serial numbers and coding numbers, and a search box.', ph([('index.html', 'Home'), ('items.html', 'What we recycle'), (None, 'Purchased items')], 'List of purchased items', pic('facilities_12.jpg', 'Weighing scale', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <div class="tools">
   <input id="q" type="search" placeholder="Search items" aria-label="Search items">
@@ -267,7 +265,7 @@ FSTEPS = [('truck', 'Incoming material', 'Scrap arrives at our yard and is weigh
           ('tag', 'Packing', 'Into jumbo bags, bundles or blocks.'),
           ('factory', 'Delivery', 'To steel mills, aluminium mills and more.')]
 fsteps = ''.join(f'<li class="rv" style="--d:{i*110}ms"><span class="fn">{i+1:02d}</span>{icon(ic, "ic si")}<div><h3>{E(h)}</h3><p>{E(t)}</p></div></li>' for i, (ic, h, t) in enumerate(FSTEPS))
-page('flow.html', 'Flow chart of process', 'The flow chart of process for Dinkargo Recycle: incoming material, sorting, processing, packing and delivery, with links to the process pages for non-ferrous metals, ferrous metals, paper and plastic.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Flow chart of process')], 'Flow chart of process', pic('facilities_4.jpg', 'Press machine', 'hp')) + f'''
+page('flow.html', 'Flow chart of process', 'The flow chart of process for Dinkargo Recycle: incoming material, sorting, processing, packing and delivery, with links to the process pages for non-ferrous metals, ferrous metals, paper and plastic.', ph([('index.html', 'Home'), (None, 'Our process')], 'Flow chart of process', pic('facilities_4.jpg', 'Press machine', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <div class="sh rv"><p class="eyebrow">From scrap to mill</p><h2>How material moves through our yard</h2></div>
  <ol class="vflow">{fsteps}</ol>
@@ -280,7 +278,7 @@ page('flow.html', 'Flow chart of process', 'The flow chart of process for Dinkar
 
 # ================= Material pages =================
 def mat_page(file, title, h1, art, pre, groups):
-    page(file, title, f'Dinkargo Recycle\'s {title.lower()} page, with photos of each stage of the process.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, title)], h1, pic(art, title, 'hp')) + f'''
+    page(file, title, f'Dinkargo Recycle\'s {title.lower()} page, with photos of each stage of the process.', ph([('index.html', 'Home'), ('items.html', 'What we recycle'), (None, title)], h1, pic(art, title, 'hp')) + f'''
 <section class="band"><div class="wrap">
  {proc(groups, pre)}
 </div></section>''')
@@ -301,7 +299,7 @@ GAL = [('nf', 'Blocks of aluminium ready for export'), ('ctr', 'Export container
        ('press', 'Waste aluminium after hard press'), ('nf', 'Waste aluminium ready for container'), ('truck', 'Waste item received from factory'), ('ctr', 'Newspaper loading in container'),
        ('pa', 'Newspaper from customer'), ('pa', 'Sorting paper process'), ('pa', 'Old corrugated carton final progress'), ('press', 'Compacting OCC into bundle'),
        ('can', 'Compacting aluminium can into block'), ('bat', 'Loading batteries in progress')]
-page('galleries.html', 'Galleries', "A gallery of Dinkargo Recycle's business activities in Kuching: baling paper, pressing aluminium, copper with PVC, loading batteries and export containers.", ph([('index.html', 'Home'), (None, 'Galleries')], 'Our business activities', pic('activities_3.jpg', 'Export containers', 'hp')) + f'''
+page('galleries.html', 'Galleries', "A gallery of Dinkargo Recycle's business activities in Kuching: baling paper, pressing aluminium, copper with PVC, loading batteries and export containers.", ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Galleries')], 'Our business activities', pic('activities_3.jpg', 'Export containers', 'hp')) + f'''
 <section class="band"><div class="wrap">
  {ptiles([(f'activities_{n}.jpg', h) for n, (k, h) in zip(GN, GAL)])}
 </div></section>''')
@@ -316,7 +314,7 @@ EQ = [('exc', 'Electromagnet excavator'), ('exc', 'Excavator with electromagnet'
       ('truck', 'Roll on roll off'), ('scale', 'Weighing scale - 50 ton'), ('scale', "3 ton 5' x 10'"), ('scale', "Weighing scale 5' x 5'"), ('scale', '50 ton platform'),
       ('scale', '100 kg'), ('scale', 'Weighing scale - 500 kg'), ('cut', 'Cutting machine (model JIG400Q)'), ('press', 'Soft press machine - 60 ton'), ('press', 'Hard press machine'),
       ('wash', 'Bottle washing machine'), ('scale', 'Weighing scale - 30 ton'), ('cut', 'Crocodile cutter'), ('fork', 'Forklift'), ('press', 'Hard press machine'), ('press', 'Soft press machine - 120 ton')]
-page('facilities.html', 'Machinery and facilities', 'The machineries, facilities, vehicles and scales of Dinkargo Recycle, with units and sets, and a gallery of the equipment.', ph([('index.html', 'Home'), (None, 'Machinery & facilities')], 'Machineries & facilities', pic('facilities_7.jpg', 'Roll on roll off lorry', 'hp')) + f'''
+page('facilities.html', 'Machinery and facilities', 'The machineries, facilities, vehicles and scales of Dinkargo Recycle, with units and sets, and a gallery of the equipment.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Machinery & facilities')], 'Machineries & facilities', pic('facilities_7.jpg', 'Roll on roll off lorry', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <div class="sh rv"><p class="eyebrow">Our equipment</p><h2>Built to handle any load</h2><p>Cutters, presses, a fleet of lorries and certified scales up to 50 tonnes, across our three yards.</p></div>
  <div class="fleet3">{fleet}</div>
@@ -331,7 +329,7 @@ JOBS = [("Admin / admin cum account assistant", "Batu Kawa branch", ["Female wit
         ("Excavator", "14th Mile HQ", ["At least 1 year experience.", "Mature and reliable."]),
         ("General worker", "14th Mile HQ / Batu Kawa branch", [])]
 jobs = ''.join(f'<div class="jrow"><div><h3>{E(h)}</h3><div class="where">{E(w)}</div></div><div>' + (('<ul>' + ''.join(f'<li>{E(x)}</li>' for x in l) + '</ul>') if l else '') + '</div></div>' for h, w, l in JOBS)
-page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recycle: admin cum account assistant, lorry driver, excavator and general worker, and how to apply.', ph([('index.html', 'Home'), (None, 'Career')], 'Career with Dinkargo', pic('facilities_3.jpg', 'Forklift', 'hp')) + f'''
+page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recycle: admin cum account assistant, lorry driver, excavator and general worker, and how to apply.', ph([('index.html', 'Home'), ('about.html', 'About'), (None, 'Career')], 'Career with Dinkargo', pic('facilities_3.jpg', 'Forklift', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <h2>Immediate vacancies</h2>
  <div class="jlist">{jobs}</div>

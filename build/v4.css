@@ -250,3 +250,14 @@
  .pflow{flex-direction:column;align-items:stretch;gap:8px}
  .parr{align-self:center;transform:rotate(90deg)}
 }
+/* mobile menu grouping */
+@media(max-width:900px){
+ header nav.open{align-items:stretch;text-align:left;padding:8px 0 16px}
+ header nav.open>a,header nav.open .dd>a{display:block;padding:13px 4px;margin:0;font-size:17px;font-weight:700;border-radius:0;border-bottom:1px solid rgba(255,255,255,.15);background:none}
+ header nav.open .dd{display:block;width:100%}
+ header nav.open .dd .sub{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px 0 12px;margin:0;background:none;box-shadow:none;border:0;min-width:0;opacity:1;visibility:visible;transform:none}
+ header nav.open .sub a{padding:9px 12px;font-size:15px;font-weight:500;border-radius:10px;background:rgba(255,255,255,.08);margin:0}
+ header nav.open [aria-current]{background:var(--acc)!important;color:#0f3a1f!important}
+ header nav.open .dd.on>a{background:none}
+}
+@media(max-width:900px){.top .tcta,.top .tcall{display:none}}
