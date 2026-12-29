@@ -709,14 +709,17 @@ figure.card3{margin:0}
  .pflow{flex-direction:column;align-items:stretch;gap:8px}
  .parr{align-self:center;transform:rotate(90deg)}
 }
-/* mobile menu grouping */
+/* mobile menu: single column accordion */
 @media(max-width:900px){
- header nav.open{align-items:stretch;text-align:left;padding:8px 0 16px}
- header nav.open>a,header nav.open .dd>a{display:block;padding:13px 4px;margin:0;font-size:17px;font-weight:700;border-radius:0;border-bottom:1px solid rgba(255,255,255,.15);background:none}
+ header nav.open{flex-direction:column;align-items:stretch;text-align:left;padding:4px 0 12px;max-height:calc(100dvh - 64px);overflow:auto}
+ header nav.open>a,header nav.open .dd>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;margin:0;font-size:17px;font-weight:600;color:#fff;border-radius:0;border-bottom:1px solid rgba(255,255,255,.14);background:none!important}
  header nav.open .dd{display:block;width:100%}
- header nav.open .dd .sub{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px 0 12px;margin:0;background:none;box-shadow:none;border:0;min-width:0;opacity:1;visibility:visible;transform:none}
- header nav.open .sub a{padding:9px 12px;font-size:15px;font-weight:500;border-radius:10px;background:rgba(255,255,255,.08);margin:0}
- header nav.open [aria-current]{background:var(--acc)!important;color:#0f3a1f!important}
- header nav.open .dd.on>a{background:none}
+ header nav.open .dd>a:after{display:inline-block;content:"";width:9px;height:9px;margin:0 6px 0 0;border:0;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+ header nav.open .dd.x>a:after{transform:rotate(-135deg) translate(-2px,-1px)}
+ header nav.open .dd .sub{display:none;position:static;border-radius:0;padding:4px 0 8px 16px;margin:0;background:none;box-shadow:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);min-width:0}
+ header nav.open .dd.x .sub{display:block}
+ header nav.open .sub a{display:flex;align-items:center;min-height:44px;padding:0 4px;font-size:16px;font-weight:400;color:#d7eedd;background:none!important;border-radius:0;margin:0}
+ header nav.open [aria-current=page]{color:#fff!important;font-weight:700!important}
+ header nav.open [aria-current=page]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px}
 }
 @media(max-width:900px){.top .tcta,.top .tcall{display:none}}

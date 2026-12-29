@@ -17,6 +17,18 @@ if (nav && menu) {
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', open);
   });
+  // Groups expand on small screens; the current page's group starts open
+  const small = matchMedia('(max-width: 900px)');
+  nav.querySelectorAll('.dd').forEach(dd => {
+    const head = dd.firstElementChild;
+    if (dd.classList.contains('on')) dd.classList.add('x');
+    head.setAttribute('aria-expanded', dd.classList.contains('x'));
+    head.addEventListener('click', e => {
+      if (!small.matches) return;
+      e.preventDefault();
+      head.setAttribute('aria-expanded', dd.classList.toggle('x'));
+    });
+  });
 }
 
 // Purchased items: search and filter
