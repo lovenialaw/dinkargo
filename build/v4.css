@@ -377,3 +377,4 @@
 .lgo{display:grid;place-items:center;width:88px;height:88px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:6px;box-sizing:border-box}
 .lgo img{max-width:100%;max-height:100%;object-fit:contain}
 .lgo img{width:100%;height:100%}
+.blogo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:5px;box-sizing:border-box}.blogo img{width:100%;height:100%;object-fit:contain}

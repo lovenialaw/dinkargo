@@ -233,7 +233,10 @@ GROUP = [('Dinkargo', '30106', 'Lot 357, Kampung Stapok - Segedup, Jalan Batu Ka
          ('DNS Waste Management Sdn Bhd', '711320-K', 'Lot 881, Block 237 & 229, Batu Kitang Light Industrial, 93250 Kuching, Sarawak')]
 grp = ''.join(f'<li class="rv" style="--d:{i*70}ms">{mono(n, 145)}<span><b>{E(n)}</b><small>{E(r)}</small><a class="addr" href="{gmap(c)}" target="_blank" rel="noopener">{icon("pin", "ic sm")}{E(c)}</a></span></li>' for i, (n, r, c) in enumerate(GROUP))
 MATC = {'Paper': 'paper', 'Ferrous': 'iron', 'Non-ferrous': 'recycle', 'Glass bottle': 'bottle'}
-buyers = ''.join(f'<li class="rv" style="--d:{(i%5)*60}ms">{mono(a)}<span><b>{E(a)}</b><small>{icon("pin", "ic sm")}{E(b)}</small><em>{icon(MATC[c], "ic sm")}{E(c)}</em></span></li>' for i, (a, b, c) in enumerate(BUYERS))
+BLOGO = {'GS Paper & Packaging Sdn Bhd': 'buyer_gspp.png', 'Kien San Metal Sdn Bhd': 'buyer_kiensan.png'}
+def bmark(a):
+    return f'<span class="blogo"><img src="img/{BLOGO[a]}" alt="{E(a)} logo" loading="lazy"></span>' if a in BLOGO else mono(a)
+buyers = ''.join(f'<li class="rv" style="--d:{(i%5)*60}ms">{bmark(a)}<span><b>{E(a)}</b><small>{icon("pin", "ic sm")}{E(b)}</small><em>{icon(MATC[c], "ic sm")}{E(c)}</em></span></li>' for i, (a, b, c) in enumerate(BUYERS))
 DN = f'<i class="fa" aria-hidden="true"></i>'
 fchart = f"""<div class="fchart rv" role="img" aria-label="Flow chart: incoming material, then sorting or grading into non-ferrous, ferrous, paper, plastic and other waste. Metals, paper and plastic go to processing (bundle, pressing, cutting), packing (jumbo bag, bundle, block and etc) and delivery (steel mill, aluminium mill and etc). Other waste goes to scheduled or non-scheduled disposal, then land fill or recovery plant.">
  <div class="fb main" style="grid-area:in">In coming material</div>
