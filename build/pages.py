@@ -2,6 +2,7 @@
 import os
 BUILD_DIR = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(BUILD_DIR, 'head.py')).read())
+exec(open(os.path.join(BUILD_DIR, 'icons.py')).read())
 
 # ---------- layout ----------
 NAV = [
@@ -28,7 +29,13 @@ def nav(cur):
 
 LOGO = '<img src="logo.png" alt="Dinkargo" width="97" height="48">'
 
-FOOT = '<footer class="foot"><div class="wrap">© <span id="yr"></span> Dinkargo Recycle Sdn. Bhd. All rights reserved.</div></footer>'
+FOOT = f'''<footer class="foot2"><div class="wrap fgrid">
+ <div><a class="logo" href="index.html">{'<img src="logo.png" alt="Dinkargo" width="97" height="48">'}<span>Dinkargo Recycle</span></a><p>Contribution to the world environment.</p></div>
+ <div><h3>We recycle</h3><a href="ferrous.html">Ferrous metals</a><a href="non-ferrous.html">Non-ferrous metals</a><a href="paper.html">Paper</a><a href="plastic.html">Plastic & glass bottle</a></div>
+ <div><h3>Company</h3><a href="about.html">About us</a><a href="items.html">Purchased items</a><a href="galleries.html">Galleries</a><a href="career.html">Career</a></div>
+ <div><h3>Head office</h3><p>{icon('pin','fi')}14th Miles, Kuching-Serian Road, 93250 Kuching</p><p>{icon('phone','fi')}082-618 257</p><p>{icon('mail','fi')}dinkargo@yahoo.com</p></div>
+</div><div class="fbar"><div class="wrap">© <span id="yr"></span> Dinkargo Recycle Sdn. Bhd. All rights reserved.</div></div></footer>
+<div class="mbar"><a class="mcall" href="tel:+6082618257">{icon('phone')}Call 082-618 257</a><a class="mquote" href="contact.html">{icon('mail')}Contact us</a></div>'''
 
 def page(file, title, search, body, extra_js=''):
     doc = f'''<!DOCTYPE html>
@@ -44,9 +51,14 @@ def page(file, title, search, body, extra_js=''):
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="top"><div class="wrap">
+ <a class="logo" href="index.html">{LOGO}<span>Dinkargo Recycle<small>Sdn. Bhd. · Kuching, Sarawak</small></span></a>
+ <div class="tbadge">{icon('shield')}<span><b>152 approved items</b>KDN Bukit Aman</span></div>
+ <a class="tcall" href="tel:+6082618257">{icon('phone')}<span><small>Call us</small><b>082-618 257</b></span></a>
+ <a class="cta tcta" href="contact.html">Contact us</a>
+ <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></div>
 <header><div class="wrap">
- <a class="logo" href="index.html">{LOGO}<span>Dinkargo Recycle</span></a>
- <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
  <nav id="nav">{nav(file)}</nav>
 </div></header>
 <main>
@@ -87,23 +99,82 @@ def mat_cards(items):
         f'<a href="{h}"><article class="mat">{pic(k, t)}<div class="in"><h3>{E(t)}</h3></div></article></a>' for h, k, t in items) + '</div>'
 
 # ================= Home =================
-page('index.html', 'Dinkargo Recycle', 'Home page of Dinkargo Recycle, a recycling company in Kuching, Sarawak that recycles ferrous and non-ferrous metals, plastics and paper. It shows the company profile and business, with an illustrated scrap yard in Dinkargo green.', f'''
-<section class="hero" style="--img:url(img/activities_1.jpg)"><div class="wrap">
- <div class="txt">
-  <span class="since">Dinkargo Recycle Kuching Sarawak</span>
-  <h1>Reduce, reuse, refill & recycle</h1>
-  <p>Dinkargo Recycle Sdn Bhd was incorporated under the Malaysia Company Act 1965 on 16 November 2000 and is known as Dinkargo.</p>
-  <div class="btns"><a class="cta" href="contact.html">Contact us</a><a class="ghost" href="about.html">About us</a></div>
+SERV = [('iron', 'Ferrous metals', 'Scrap iron, heavy melting scrap, steel wires and cast iron.', 'ferrous.html'),
+        ('recycle', 'Non-ferrous metals', 'Aluminium, copper, brass, lead and stainless steel.', 'non-ferrous.html'),
+        ('paper', 'Paper', 'Old corrugated carton, old newspaper, mixed and white paper.', 'paper.html'),
+        ('bottle', 'Plastic & glass bottle', 'PET and HDPE plastics, and all types of bottle.', 'plastic.html'),
+        ('cable', 'Copper & cables', 'Bare copper, PVC and PE cables, enamel copper and pipes.', 'items.html'),
+        ('chip', 'Electronic waste', 'Electronic scraps, computer scraps and soldering waste.', 'items.html'),
+        ('gear', 'Used machinery', 'Used machinery, engine boxes, transformers and scrap bars.', 'items.html'),
+        ('bin', 'Disposal solutions', 'Total waste management, with disposal solutions as requested.', 'contact.html')]
+serv = ''.join(f'<a class="svc" href="{h}">{icon(i, "sic")}<h3>{E(t)}</h3><p>{E(d)}</p></a>' for i, t, d, h in SERV)
+WHY = [('shield', 'Approved by KDN Bukit Aman'), ('scale', 'Certified scales, weighed in front of you'), ('tag', 'Prices available before any transaction'),
+       ('boxes', 'Any form, any quantity'), ('truck', 'Our own machinery and fleet'), ('recycle', 'Total waste management')]
+why = ''.join(f'<li>{icon(i)}<span>{E(t)}</span></li>' for i, t in WHY)
+STEPS = [('Bring your scrap', 'Bring your recyclable materials to our centres.'), ('Weigh it', 'Certified scales weigh every material in your presence.'),
+         ('Know the price', 'Our prices are available before any transaction.'), ('Change it to cash', 'Divert waste and change it to cash.')]
+steps = ''.join(f'<li><b>{n}</b><h3>{E(h)}</h3><p>{E(t)}</p></li>' for n, (h, t) in enumerate(STEPS, 1))
+locs = ''.join(f'<li>{icon("pin")}<span><b>{E(h)}</b>{E(p)}</span></li>' for t, h, a_, e, p, f in OFFICES)
+page('index.html', 'Dinkargo Recycle', 'Home page of Dinkargo Recycle, a scrap recycling company in Kuching, Sarawak. It shows what the company recycles as icon cards, why to choose it, how selling scrap works, photos of its work, its three yards and a message form, in Dinkargo green.', f'''
+<section class="hero2" style="--img:url(img/activities_1.jpg)"><div class="wrap">
+ <h1>Reduce, reuse, refill <span>& recycle</span></h1>
+ <p>Dinkargo Recycle buys and recycles ferrous and non-ferrous metals, plastics, papers and glass bottles. Bring your recyclable materials to our centres in Kuching.</p>
+ <div class="btns"><a class="cta" href="contact.html">Contact us</a><a class="ghost" href="items.html">See the 152 items we buy</a></div>
+</div></section>
+<section class="trust"><div class="wrap">
+ <div>{icon('shield')}<span>Approved by<b>KDN Bukit Aman</b></span></div>
+ <div>{icon('calendar')}<span>Recycling<b>since 1991</b></span></div>
+ <div>{icon('scale')}<span>Certified<b>weighing scales</b></span></div>
+ <div>{icon('pin')}<span>Three yards<b>across Kuching</b></span></div>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="shead"><h2>We recycle</h2><p>We are a total waste management service company. We currently purchase 152 waste and scrap items.</p></div>
+ <div class="svcs">{serv}</div>
+</div></section>
+<section class="whyb"><div class="wrap whyg">
+ <div><h2>Why choose Dinkargo</h2><ul class="why">{why}</ul></div>
+ <figure class="whyp">{pic('facilities_2.jpg', 'Excavator with electromagnet at the Dinkargo yard')}<figcaption><b>Since</b><span>1991</span></figcaption></figure>
+</div></section>
+<section class="band"><div class="wrap trio">
+ <article class="card3">
+  <h3>Our business activities</h3>
+  <div class="duo">{pic('activities_10.jpg', 'Waste aluminium after hard press')}{pic('activities_3.jpg', 'Export containers')}</div>
+  <a class="cta" href="galleries.html">View galleries</a>
+ </article>
+ <article class="card3 qcard">
+  {icon('quote', 'qic')}
+  <blockquote>Recycle waste items today for a better and healthier tomorrow.</blockquote>
+  <div class="who">{pic('about.jpg', 'Mr. Dennis Law', 'av')}<span><b>Mr. Dennis Law</b>Dinkargo Recycle</span></div>
+ </article>
+ <article class="card3">
+  <h3>Our locations</h3>
+  <ul class="locs">{locs}</ul>
+  <a class="more" href="contact.html">All contact details</a>
+ </article>
+</div></section>
+<section class="enq"><div class="wrap enqg">
+ <form id="f" novalidate class="eform">
+  <h2>Feel free to send us a message.</h2>
+  <label>Name<input id="name" name="name" autocomplete="name" required></label>
+  <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+  <label class="full">Subject<input id="subject" name="subject"></label>
+  <label class="full">Message<textarea id="message" name="message" required></textarea></label>
+  <button class="cta full" type="submit">Send</button>
+  <p id="sent" role="status" class="full"></p>
+ </form>
+ <div class="eimg" style="--img:url(img/activities_13.jpg)">
+  <ul class="echeck">
+   <li>{icon('check')}Any form, any quantity</li>
+   <li>{icon('check')}Weighed in front of you</li>
+   <li>{icon('check')}Prices before any transaction</li>
+   <li>{icon('check')}Disposal solutions as requested</li>
+  </ul>
  </div>
 </div></section>
-<section class="band"><div class="wrap two">
- <div><h2>Our business</h2><p class="lead">We recycle ferrous and non-ferrous metals, plastics and papers.</p><div class="duo">{pic('about2.jpg', 'Dinkargo yard')}{pic('activities_14m.jpg', 'Newspaper bales in container')}</div></div>
- <div><p>Our principal activities are the recycling and reclamation of ferrous and non-ferrous metals, plastics, papers, and other waste and scrap that can be recycled.</p><p>We are a total waste management service company. We currently purchase 152 waste and scrap items approved by Kementerian Keselamatan Dalam Negeri, Bukit Aman. Besides that, we also provide disposal solutions as requested.</p></div>
-</div></section>
-<section class="band alt"><div class="wrap">
- <h2>We recycle...</h2>
- {mat_cards(MATS)}
-</div></section>''')
+<section class="band"><div class="wrap">
+ <div class="shead"><h2>How it works</h2></div>
+ <ol class="hsteps">{steps}</ol>
+</div></section>''', extra_js=open(B + 'hot.js').read())
 
 # ================= About =================
 WASTE = [("Waste paper", "8,000 metric tonnes"), ("Scrap iron", "1,880 metric tonnes"), ("Scrap", "1,000 metric tonnes"),

@@ -1,7 +1,7 @@
 import html, os, re, json
 B = BUILD_DIR + '/'
 OUT = BUILD_DIR + '/../'
-css = open(B+'base.css').read() + open(B+'extra.css').read()
+css = open(B+'base.css').read() + open(B+'extra.css').read() + open(B+'v3.css').read()
 E = html.escape
 
 # ---------- illustrations (300x130 scenes) ----------
