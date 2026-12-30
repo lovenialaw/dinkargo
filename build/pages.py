@@ -306,15 +306,17 @@ page('about.html', 'About Dinkargo', "About page for Dinkargo Recycle in Kuching
 </div></section>
 <section class="band alt"><div class="wrap">
  <div class="sh rv"><p class="eyebrow">Group of companies</p><h2>The Dinkargo group</h2></div>
- <div class="org rv"><div class="orgh"><b>Dinkargo</b><span>Subsidiaries</span></div><ul class="grp">{grp}</ul></div>
+ <ul class="grp">{grp}</ul>
 </div></section>
 <section class="band"><div class="wrap">
  <div class="sh rv"><p class="eyebrow">Company client</p><h2>Our buyers</h2></div>
  <ul class="buyers">{buyers}</ul>
 </div></section>
 <section class="band alt"><div class="wrap">
- <div class="sh rv"><p class="eyebrow">Year 2012</p><h2>Total waste collected with separate items</h2></div>
- <ul class="bubbles">{''.join(f'<li class="rv" style="--d:{i*80}ms"><b>{E(b.split(" ")[0])}</b><small>{E(" ".join(b.split(" ")[1:]))}</small><span>{E(a)}</span></li>' for i, (a, b) in enumerate(WASTE))}</ul>
+ <h2>Total waste collected with separate items</h2>
+ <div class="scroll"><table><thead><tr><th>Year 2012 waste items</th><th>Total waste collected</th></tr></thead><tbody>
+ {''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td></tr>' for a, b in WASTE)}
+ </tbody></table></div>
 </div></section>''')
 
 # ================= Purchased items =================
@@ -397,7 +399,7 @@ JOBS = [("Admin / admin cum account assistant", "Batu Kawa branch", ["Female wit
         ("Lorry driver", "14th Mile HQ / Batu Kawa branch", ["Possess driving licence class D and GDL.", "Willing to work overtime, good attitude and knows lorry maintenance.", "Benefits provided, such as trip incentives.", "3 ton and above."]),
         ("Excavator", "14th Mile HQ", ["At least 1 year experience.", "Mature and reliable."]),
         ("General worker", "14th Mile HQ / Batu Kawa branch", [])]
-jobs = ''.join(f'<div class="jrow rv"><span class="jn">{i+1:02d}</span><div><h3>{E(h)}</h3><div class="where">{E(w)}</div></div><div>' + (('<ul>' + ''.join(f'<li>{E(x)}</li>' for x in l) + '</ul>') if l else '') + '</div></div>' for i, (h, w, l) in enumerate(JOBS))
+jobs = ''.join(f'<div class="jrow"><div><h3>{E(h)}</h3><div class="where">{E(w)}</div></div><div>' + (('<ul>' + ''.join(f'<li>{E(x)}</li>' for x in l) + '</ul>') if l else '') + '</div></div>' for h, w, l in JOBS)
 page('career.html', 'Career at Dinkargo', 'Immediate vacancies at Dinkargo Recycle: admin cum account assistant, lorry driver, excavator and general worker, and how to apply.', ph([('index.html', 'Home'), (None, 'Career')], 'Career', pic('facilities_3.jpg', 'Forklift', 'hp')) + f'''
 <section class="band"><div class="wrap">
  <h2>Immediate vacancies</h2>
@@ -410,11 +412,11 @@ def _enq(e):
     num, who = e.split(' (')
     return f'{wa(num)}<span class="who">{E(who.rstrip(")"))}</span>'
 offices = ''.join(f'''<article class="office2 rv" style="--d:{i*100}ms">
- <div class="ophoto">{pic(f"loc_{i+1}.jpg", h + " yard", "lph")}<span class="onum">{i+1:02d}</span></div>
- <div class="obody"><div class="oh">{icon("pin")}<div><small>{E(t)}</small><h3>{E(h)}</h3></div></div>
+ {pic(f"loc_{i+1}.jpg", h + " yard", "lph")}
+ <div class="oh">{icon("pin")}<div><small>{E(t)}</small><h3>{E(h)}</h3></div></div>
  <p>{E(a)}</p>
  <a class="cta mapbtn" href="{gmap(a)}" target="_blank" rel="noopener">Open in Google Maps {icon("arrow")}</a>
- <dl><dt>Enquiry</dt><dd>{_enq(e)}</dd><dt>Phone</dt><dd>{" / ".join(tel(x if x.startswith("082") else "082-" + x) for x in p.split(" / "))}</dd><dt>Fax</dt><dd>{E(f)}</dd></dl></div>
+ <dl><dt>Enquiry</dt><dd>{_enq(e)}</dd><dt>Phone</dt><dd>{" / ".join(tel(x if x.startswith("082") else "082-" + x) for x in p.split(" / "))}</dd><dt>Fax</dt><dd>{E(f)}</dd></dl>
 </article>''' for i, (t, h, a, e, p, f) in enumerate(OFFICES))
 HOT = open(B + 'hot.js').read()
 page('contact.html', 'Contact Dinkargo', 'Contact page for Dinkargo Recycle with the address, enquiry, phone and fax numbers of its head office and two branches in Kuching, Sarawak, and a message form.', ph([('index.html', 'Home'), (None, 'Contact')], 'Contact', pic('facilities_6.jpg', 'Dinkargo lorries', 'hp')) + f'''
